@@ -1,98 +1,121 @@
-import { useMemo } from 'react';
-
-import { flexRender } from '@tanstack/react-table';
 import clsx from 'clsx';
+import { flexRender } from '@tanstack/react-table';
 
-import { getGridColumns } from '../helpers/getGridColumns';
+import { ariaSort, cellStyle } from '../helpers/columnWidth';
 
-import type { Header, Table } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
+import type { DataTableHeader, DataTableTable } from '../features';
 
-interface TableHeadCellProps<T> {
-  header: Header<T, unknown>;
-}
+/**
+ * Two stacked chevrons: the active direction solid, the other faded, both faded
+ * while unsorted. Its presence is the affordance — a heading without one does
+ * not sort.
+ */
+const SortIndicator = ({
+  direction,
+}: {
+  direction: false | 'asc' | 'desc';
+}) => (
+  <svg
+    viewBox="0 0 10 14"
+    aria-hidden="true"
+    className="h-3.5 w-2.5 shrink-0 fill-current"
+  >
+    <path d="M5 0 9.5 5.5H.5z" opacity={direction === 'asc' ? 1 : 0.3} />
+    <path d="M5 14 .5 8.5h9z" opacity={direction === 'desc' ? 1 : 0.3} />
+  </svg>
+);
 
-function TableHeadCell<T>({
+const alignClass = (align?: 'left' | 'right' | 'center') =>
+  clsx(
+    align === 'right' && 'justify-end',
+    align === 'center' && 'justify-center',
+  );
+
+function TableHeadCell<TData extends RowData>({
   header,
-}: React.PropsWithChildren<TableHeadCellProps<T>>) {
+}: {
+  header: DataTableHeader<TData>;
+}) {
+  const { column } = header;
+  const canSort = column.getCanSort();
+  const align = column.columnDef.meta?.align;
+
+  // `data-heading-label` is what `useHeadingFloors` measures.
+  const label = (
+    <span data-heading-label="" className="flex min-w-0">
+      <span className="truncate">
+        {header.isPlaceholder
+          ? null
+          : flexRender(column.columnDef.header, header.getContext())}
+      </span>
+    </span>
+  );
+
   return (
-    <th className="flex">
+    <th
+      style={cellStyle(column)}
+      data-column-id={column.id}
+      aria-sort={ariaSort(column)}
+      onClick={canSort ? column.getToggleSortingHandler() : undefined}
+      className={clsx(canSort && 'cursor-pointer select-none')}
+    >
       <div
-        // role="button"
         className={clsx(
-          'flex w-full whitespace-nowrap px-4 py-3',
-          // header.column.getCanSort() ? 'cursor-pointer select-none' : '',
-          header.column.columnDef.meta?.align === 'right' ? 'justify-end' : '',
-          header.column.columnDef.meta?.align === 'center'
-            ? 'justify-center'
-            : '',
-          header.column.columnDef.meta?.align === 'left' ? 'justify-start' : '',
+          'flex w-full min-w-0 items-center whitespace-nowrap px-4 py-3',
+          alignClass(align),
         )}
-        // onClick={header.column.getToggleSortingHandler()}
-        // onKeyDown={e => {
-        //   if (e.key === 'Enter' && header.column.getCanSort()) {
-        //     return header.column.toggleSorting();
-        //   }
-        // }}
-        // tabIndex={header.column.getCanSort() ? 0 : undefined}
       >
-        <span>
-          {flexRender(header.column.columnDef.header, header.getContext())}
-        </span>
+        {canSort ? (
+          /*
+            A real button, so Tab reaches the sort and Enter or Space runs it. It
+            has no handler of its own: its click — which keyboard activation also
+            fires — bubbles to the cell's, which keeps the padding a mouse target.
+          */
+          <button
+            type="button"
+            className="-mx-1 flex min-w-0 items-center gap-1.5 rounded px-1 uppercase focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          >
+            {label}
+            <SortIndicator direction={column.getIsSorted()} />
+          </button>
+        ) : (
+          label
+        )}
       </div>
     </th>
   );
 }
 
-interface TableHeadRowProps {
-  gridColumns: string;
-}
-
-const TableHeadRow = ({
-  children,
-  gridColumns,
-}: React.PropsWithChildren<TableHeadRowProps>) => {
-  return (
-    <tr
-      style={{ '--table-grid-columns': gridColumns }}
-      className={`grid w-full grid-cols-[--table-grid-columns]`}
-    >
-      {children}
-    </tr>
-  );
-};
-
-interface TableHeadProps<TData> {
-  table: Table<TData>;
-  hiddenHeader?: boolean;
-}
-
-export function TableHead<T>({
+export function TableHead<TData extends RowData>({
   table,
-  hiddenHeader = false,
-}: TableHeadProps<T>) {
-  const visibleColumns = table.getVisibleFlatColumns();
-  const gridColumns = useMemo(
-    () => getGridColumns(visibleColumns),
-    [visibleColumns],
-  );
-
+  collapsed = false,
+}: {
+  table: DataTableTable<TData>;
+  /**
+   * Rendered for its column widths only, inside the body's table: the visible
+   * header is a separate table above, so it can stick to the viewport.
+   */
+  collapsed?: boolean;
+}) {
   return (
     <thead
+      // Out of the tab order and the accessibility tree without relying on CSS:
+      // the sort buttons in the copy must never be reached.
+      inert={collapsed}
+      aria-hidden={collapsed || undefined}
       className={clsx(
-        'grid',
-        'bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400',
-        hiddenHeader ? 'collapse h-0' : '',
+        'block bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400',
+        collapsed && 'invisible h-0 overflow-hidden',
       )}
     >
-      {table.getHeaderGroups().map(headerGroup => {
-        return (
-          <TableHeadRow key={headerGroup.id} gridColumns={gridColumns}>
-            {headerGroup.headers.map(header => (
-              <TableHeadCell<T> key={header.id} header={header} />
-            ))}
-          </TableHeadRow>
-        );
-      })}
+      {table.getHeaderGroups().map(headerGroup => (
+        <tr key={headerGroup.id} className="flex w-full">
+          {headerGroup.headers.map(header => (
+            <TableHeadCell key={header.id} header={header} />
+          ))}
+        </tr>
+      ))}
     </thead>
   );
 }

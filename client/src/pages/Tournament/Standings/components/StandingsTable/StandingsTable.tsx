@@ -20,8 +20,7 @@ import type { StandingsTableProps } from './types';
 import type { Standing } from 'types/standing';
 import type { FC } from 'react';
 
-// maybe move these to be exported from DataTable types
-import type { ColumnDef } from '@tanstack/react-table';
+import type { DataTableColumnDef } from 'components/DataTable';
 
 // TODO: move to a shared utils/helpers file
 const formatToPercentage = (value: number) => {
@@ -48,7 +47,7 @@ export const StandingsTable: FC<StandingsTableProps> = ({
     return settings[showTableCompactKey];
   }, [isMobile, settings]);
 
-  const columns: ColumnDef<Standing>[] = useMemo(() => {
+  const columns: DataTableColumnDef<Standing>[] = useMemo(() => {
     return [
       {
         accessorKey: 'name',
@@ -81,8 +80,8 @@ export const StandingsTable: FC<StandingsTableProps> = ({
         cell: ({ row }) => {
           return <TextCell value={formatRecordToString(row.original.record)} />;
         },
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             return `/tournaments/${tournamentId}/${division}/${formatPlayerNameToUrl(
               row.original.name,
@@ -96,8 +95,8 @@ export const StandingsTable: FC<StandingsTableProps> = ({
         cell: ({ row }) => {
           return <NumberCell value={calculatePoints(row.original.record)} />;
         },
+        size: 100,
         meta: {
-          columnWidth: '100px',
           align: 'right',
           link: row => {
             return `/tournaments/${tournamentId}/${division}/${formatPlayerNameToUrl(
@@ -157,8 +156,8 @@ export const StandingsTable: FC<StandingsTableProps> = ({
             </div>
           );
         },
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             const playerHasDecklist = hasDecklist(row.original.decklist);
             if (!playerHasDecklist) {

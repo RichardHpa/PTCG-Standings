@@ -14,8 +14,7 @@ import { calculatePoints } from 'helpers/calculatePoints';
 import { formatPlayerNameToUrl } from 'utils/parsePlayerUrl';
 
 import type { FC } from 'react';
-// maybe move these to be exported from DataTable types
-import type { ColumnDef } from '@tanstack/react-table';
+import type { DataTableColumnDef } from 'components/DataTable';
 import type { QualifedPlayer, QualifedPlayersTableProps } from './types';
 
 const buildPokeDataName = (player: QualifedPlayer) => {
@@ -32,7 +31,7 @@ export const QualifedPlayersTable: FC<QualifedPlayersTableProps> = ({
   tournamentId,
   division,
 }) => {
-  const columns: ColumnDef<QualifedPlayer>[] = useMemo(() => {
+  const columns: DataTableColumnDef<QualifedPlayer>[] = useMemo(() => {
     return [
       {
         accessorKey: 'name',
@@ -58,8 +57,8 @@ export const QualifedPlayersTable: FC<QualifedPlayersTableProps> = ({
         accessorKey: 'record',
         id: 'standing.record',
         header: 'Record',
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             if (!row.original.competed) return;
             const name = buildPokeDataName(row.original);
@@ -79,8 +78,8 @@ export const QualifedPlayersTable: FC<QualifedPlayersTableProps> = ({
         accessorKey: 'points',
         id: 'points',
         header: 'Points',
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             if (!row.original.competed) return;
             const name = buildPokeDataName(row.original);
@@ -101,8 +100,8 @@ export const QualifedPlayersTable: FC<QualifedPlayersTableProps> = ({
         accessorKey: 'action',
         id: 'action',
         header: 'Competed',
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             if (!row.original.competed) return;
             const name = buildPokeDataName(row.original);
@@ -117,8 +116,8 @@ export const QualifedPlayersTable: FC<QualifedPlayersTableProps> = ({
         accessorKey: 'archetype',
         id: 'archetype',
         header: 'Archetype',
+        size: 100,
         meta: {
-          columnWidth: '100px',
           link: row => {
             if (!row.original.competed) return;
             const name = buildPokeDataName(row.original);

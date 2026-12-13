@@ -1,1 +1,0 @@
-export { getGridColumns } from './getGridColumns';

@@ -1,2 +1,2 @@
 export { useSyncedScroll } from './useSyncedScroll';
-export { ScrollSyncProvider } from './ScrollSyncContext';
+export { ScrollSyncProvider, useScrollSyncChannel } from './ScrollSyncContext';
