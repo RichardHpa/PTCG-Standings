@@ -1,19 +1,14 @@
 import { axios } from 'helpers/axios';
 
 import { tournamentsMap } from 'constants/tournaments';
+import { POKEDATA_TOURNAMENTS_URL } from 'constants/pokedata';
 
 import type { TournamentsApiResponse } from 'types/tournament';
 
-const pokeDataApiTournamentsUrl =
-  'https://www.pokedata.ovh/apiv2/tcg/tournaments';
-
 export const getTournaments = async (): Promise<TournamentsApiResponse> => {
   try {
-    // const response =
-    //   await axios.get<TournamentsApiResponse>('/api/tournaments');
-
     const response = await axios.get<TournamentsApiResponse>(
-      pokeDataApiTournamentsUrl,
+      POKEDATA_TOURNAMENTS_URL,
     );
 
     const tournaments = response.data.tcg.data;

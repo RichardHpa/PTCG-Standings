@@ -1,0 +1,639 @@
+{
+  "type": "tcg",
+  "tournament": {
+    "id": "1000073",
+    "name": "2027 Louisville Pokémon TCG Regional Championships",
+    "date": {
+      "start": "2026-10-09",
+      "end": "2026-10-11"
+    },
+    "decklists": 3417,
+    "tournamentStatus": "finished",
+    "winners": {
+      "juniors": "Lucas T. [US]",
+      "masters": "Riley McKay [CA]",
+      "seniors": "Wyatt O. [US]"
+    },
+    "roundNumbers": {
+      "juniors": 14,
+      "masters": 18,
+      "seniors": 15
+    },
+    "players": {
+      "juniors": 194,
+      "masters": 2928,
+      "seniors": 308
+    },
+    "lastUpdated": "2026-10-13 05:47:51",
+    "rk9link": "LO001-piALjQswPD3x0J"
+  },
+  "tournament_data": [
+    {
+      "division": "juniors",
+      "data": [
+        {
+          "name": "Lucas T. [US]",
+          "placing": 1,
+          "record": {
+            "wins": 12,
+            "losses": 1,
+            "ties": 1
+          },
+          "resistances": {
+            "self": 0.85,
+            "opp": 0.62375,
+            "oppopp": 0.5803705357142858
+          },
+          "decklist": [
+            "2 JTG 24",
+            "1 SFA 84",
+            "2 TWM 130",
+            "1 DRI 41",
+            "2 DRI 40",
+            "1 PRE 44",
+            "1 TWM 95",
+            "1 POR 62",
+            "1 JTG 56",
+            "1 PRE 4",
+            "1 PRE 71",
+            "3 TWM 128",
+            "4 TWM 129",
+            "1 DRI 185",
+            "1 TWM 39",
+            "1 PFL 87",
+            "4 ASC 192",
+            "4 ASC 184",
+            "2 ASC 196",
+            "1 PRE 94",
+            "3 ASC 183",
+            "2 MEG 125",
+            "2 PRE 105",
+            "1 CRI 82",
+            "1 TWM 165",
+            "1 MEG 127",
+            "3 30C 126",
+            "4 30C 128",
+            "2 CRZ 158",
+            "3 CRE 232",
+            "3 CRZ 153"
+          ],
+          "drop": null,
+          "rounds": {
+            "1": {
+              "name": "Max F.",
+              "result": 1,
+              "table": 84
+            },
+            "2": {
+              "name": "Grayson L.",
+              "result": 3,
+              "table": 56
+            },
+            "3": {
+              "name": "Pedro L.",
+              "result": 0,
+              "table": 19
+            },
+            "4": {
+              "name": "Gavin K.",
+              "result": 3,
+              "table": 46
+            },
+            "5": {
+              "name": "Marek S.",
+              "result": 3,
+              "table": 33
+            },
+            "6": {
+              "name": "Ethan C.",
+              "result": 3,
+              "table": 14
+            },
+            "7": {
+              "name": "Nolan G.",
+              "result": 3,
+              "table": 11
+            },
+            "8": {
+              "name": "Ryan W.",
+              "result": 3,
+              "table": 5
+            },
+            "9": {
+              "name": "James K.",
+              "result": 3,
+              "table": 419
+            },
+            "10": {
+              "name": "Arissa W.",
+              "result": 3,
+              "table": 418
+            },
+            "11": {
+              "name": "BYE",
+              "result": 3,
+              "table": null
+            },
+            "12": {
+              "name": "Oliver G.",
+              "result": 3,
+              "table": 420
+            },
+            "13": {
+              "name": "Marco E.",
+              "result": 3,
+              "table": 418
+            },
+            "14": {
+              "name": "Beckett W.",
+              "result": 3,
+              "table": 417
+            }
+          }
+        }
+      ]
+    },
+    {
+      "division": "masters",
+      "data": [
+        {
+          "name": "Riley McKay [CA]",
+          "placing": 1,
+          "record": {
+            "wins": 15,
+            "losses": 0,
+            "ties": 3
+          },
+          "resistances": {
+            "self": 0.8928571428571429,
+            "opp": 0.6897959183673469,
+            "oppopp": 0.6385000840995739
+          },
+          "decklist": [
+            "1 POR 62",
+            "1 SFA 38",
+            "2 TWM 95",
+            "2 PRE 4",
+            "1 TEF 129",
+            "4 TWM 128",
+            "4 TWM 129",
+            "3 TWM 130",
+            "1 PRE 79",
+            "2 MEG 127",
+            "1 POR 76",
+            "1 POR 84",
+            "2 PRE 105",
+            "3 ASC 183",
+            "4 ASC 192",
+            "1 TWM 165",
+            "3 ASC 196",
+            "4 PBL 105",
+            "3 30C 128",
+            "4 ASC 184",
+            "4 30C 126",
+            "3 CRZ 158",
+            "3 CRE 232",
+            "3 CRZ 153"
+          ],
+          "drop": null,
+          "rounds": {
+            "1": {
+              "name": "Zach Lesage",
+              "result": 3,
+              "table": 624
+            },
+            "2": {
+              "name": "Mike Hines",
+              "result": 3,
+              "table": 885
+            },
+            "3": {
+              "name": "Aiden Sommerfeld",
+              "result": 3,
+              "table": 670
+            },
+            "4": {
+              "name": "Jack Dolby",
+              "result": 3,
+              "table": 513
+            },
+            "5": {
+              "name": "Landon Harting",
+              "result": 3,
+              "table": 451
+            },
+            "6": {
+              "name": "Jackson Ford",
+              "result": 3,
+              "table": 420
+            },
+            "7": {
+              "name": "Lucas Xing",
+              "result": 1,
+              "table": 407
+            },
+            "8": {
+              "name": "Anthony Ouertani",
+              "result": 3,
+              "table": 409
+            },
+            "9": {
+              "name": "Conner Hurst",
+              "result": 3,
+              "table": 405
+            },
+            "10": {
+              "name": "Liam Halliburton",
+              "result": 3,
+              "table": 867
+            },
+            "11": {
+              "name": "Evan Campbell",
+              "result": 3,
+              "table": 866
+            },
+            "12": {
+              "name": "Jack Kolbert",
+              "result": 3,
+              "table": 865
+            },
+            "13": {
+              "name": "Sawyer Melban",
+              "result": 1,
+              "table": 865
+            },
+            "14": {
+              "name": "Henry Chao",
+              "result": 1,
+              "table": 865
+            },
+            "15": {
+              "name": "BYE",
+              "result": 3,
+              "table": null
+            },
+            "16": {
+              "name": "Jeremy Chestnutt",
+              "result": 3,
+              "table": 867
+            },
+            "17": {
+              "name": "Evan Campbell",
+              "result": 3,
+              "table": 866
+            },
+            "18": {
+              "name": "Austin Charles",
+              "result": 3,
+              "table": 865
+            }
+          }
+        },
+        {
+          "name": "Zach Lesage [CA]",
+          "placing": 223,
+          "record": {
+            "wins": 8,
+            "losses": 4,
+            "ties": 2
+          },
+          "resistances": {
+            "self": 0.6428571428571429,
+            "opp": 0.6339285714285714,
+            "oppopp": 0.5956492876454611
+          },
+          "decklist": [
+            "3 TWM 170",
+            "3 TWM 185",
+            "1 TWM 17",
+            "3 SVP 115",
+            "3 MEP 52",
+            "1 PRE 21",
+            "2 TWM 44",
+            "2 TEF 24",
+            "1 TEF 23",
+            "1 DRI 185",
+            "1 ASC 226",
+            "4 ASC 192",
+            "2 PBL 77",
+            "2 ASC 183",
+            "1 TWM 155",
+            "1 PRE 113",
+            "4 30C 126",
+            "4 ASC 184",
+            "3 30C 128",
+            "2 ASC 196",
+            "1 30C 127",
+            "1 TWM 163",
+            "2 ASC 181",
+            "2 PBL 104",
+            "4 PRE 108",
+            "1 ASC 188",
+            "3 POR 86",
+            "2 CRZ 152"
+          ],
+          "drop": null,
+          "rounds": {
+            "1": {
+              "name": "Riley McKay",
+              "result": 0,
+              "table": 624
+            },
+            "2": {
+              "name": "Robert Geer",
+              "result": 3,
+              "table": 624
+            },
+            "3": {
+              "name": "sawyer pruitt",
+              "result": 3,
+              "table": 624
+            },
+            "4": {
+              "name": "Claudio Avendano",
+              "result": 3,
+              "table": 624
+            },
+            "5": {
+              "name": "Chase Noe",
+              "result": 1,
+              "table": 624
+            },
+            "6": {
+              "name": "Nicholas Waycaster",
+              "result": 3,
+              "table": 624
+            },
+            "7": {
+              "name": "Justin Stites",
+              "result": 3,
+              "table": 624
+            },
+            "8": {
+              "name": "Brendan Dixon",
+              "result": 3,
+              "table": 624
+            },
+            "9": {
+              "name": "Gabriel Rabin",
+              "result": 0,
+              "table": 624
+            },
+            "10": {
+              "name": "Christian Darnold",
+              "result": 3,
+              "table": 1081
+            },
+            "11": {
+              "name": "Azriel Starks",
+              "result": 1,
+              "table": 1081
+            },
+            "12": {
+              "name": "Anña Christensen",
+              "result": 0,
+              "table": 1081
+            },
+            "13": {
+              "name": "Charles Hutchinson",
+              "result": 3,
+              "table": 1081
+            },
+            "14": {
+              "name": "Sammy Goldschein",
+              "result": 0,
+              "table": 1081
+            }
+          }
+        },
+        {
+          "name": "Mike Hines [US]",
+          "placing": 2048,
+          "record": {
+            "wins": 2,
+            "losses": 3,
+            "ties": 0
+          },
+          "resistances": {
+            "self": 0.4,
+            "opp": 0.54,
+            "oppopp": 0.47625
+          },
+          "decklist": [
+            "4 ASC 247",
+            "1 SFA 72",
+            "1 ASC 288",
+            "3 PRE 165",
+            "1 PFL 14",
+            "1 POR 121",
+            "1 JTG 184",
+            "1 30C 158",
+            "2 ASC 221",
+            "1 DRI 185",
+            "4 ASC 248",
+            "4 ASC 184",
+            "4 ASC 192",
+            "1 POR 76",
+            "1 TWM 165",
+            "3 PBL 105",
+            "1 ASC 261",
+            "1 30C 126",
+            "1 MEG 125",
+            "1 POR 84",
+            "1 ASC 210",
+            "3 30C 128",
+            "3 ASC 183",
+            "2 ASC 196",
+            "2 PRE 105",
+            "1 30C 126",
+            "1 CRI 82",
+            "2 30C 126",
+            "2 CRZ 158",
+            "1 CRE 232",
+            "3 CRZ 153",
+            "2 CRE 232"
+          ],
+          "drop": 5,
+          "rounds": {
+            "1": {
+              "name": "Evan Sumpter",
+              "result": 3,
+              "table": 1087
+            },
+            "2": {
+              "name": "Riley McKay",
+              "result": 0,
+              "table": 885
+            },
+            "3": {
+              "name": "ryan gerhart",
+              "result": 0,
+              "table": 1270
+            },
+            "4": {
+              "name": "Marcos Olivarez",
+              "result": 3,
+              "table": 1338
+            },
+            "5": {
+              "name": "Yul Gweon",
+              "result": 0,
+              "table": 1072
+            }
+          }
+        },
+        {
+          "name": "Keaton Ash [US]",
+          "placing": 360,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "resistances": {
+            "self": 0.75,
+            "opp": 0.615,
+            "oppopp": 0.606625
+          },
+          "decklist": [],
+          "drop": 10,
+          "rounds": {
+            "1": {
+              "name": "Johnny Nguyen",
+              "result": 3,
+              "table": 1613
+            },
+            "2": {
+              "name": "Hassan Nayfeh",
+              "result": 3,
+              "table": 1057
+            },
+            "3": {
+              "name": "Noah Peltier",
+              "result": 3,
+              "table": 603
+            },
+            "4": {
+              "name": "Hunter Smith",
+              "result": 3,
+              "table": 512
+            },
+            "5": {
+              "name": "Hayden Rupert",
+              "result": 3,
+              "table": 441
+            },
+            "6": {
+              "name": "Justin Templer",
+              "result": 3,
+              "table": 419
+            },
+            "7": {
+              "name": "Liam Halliburton",
+              "result": 0,
+              "table": 405
+            },
+            "8": {
+              "name": "Makani Tran",
+              "result": 3,
+              "table": 420
+            },
+            "9": {
+              "name": "Thomas Kowalski",
+              "result": 3,
+              "table": 415
+            },
+            "10": {
+              "name": "Ethan Hoang",
+              "result": 0,
+              "table": 871
+            }
+          }
+        },
+        {
+          "name": "Cali White [CA]",
+          "placing": 81,
+          "record": {
+            "wins": 10,
+            "losses": 4,
+            "ties": 0
+          },
+          "resistances": {
+            "self": 0.7692307692307693,
+            "opp": 0.6098584108199493,
+            "oppopp": 0.5656072203367215
+          },
+          "decklist": [],
+          "drop": null,
+          "rounds": {
+            "1": {
+              "name": "Joshua Meneghello",
+              "result": 3,
+              "table": 1727
+            },
+            "2": {
+              "name": "Dario Mendez",
+              "result": 3,
+              "table": 1237
+            },
+            "3": {
+              "name": "Kason Day",
+              "result": 0,
+              "table": 764
+            },
+            "4": {
+              "name": "Sammy Ketchum",
+              "result": 3,
+              "table": 1005
+            },
+            "5": {
+              "name": "Gabe Shorter",
+              "result": 3,
+              "table": 951
+            },
+            "6": {
+              "name": "Noah Simcox",
+              "result": 3,
+              "table": 694
+            },
+            "7": {
+              "name": "Keith Carper",
+              "result": 3,
+              "table": 534
+            },
+            "8": {
+              "name": "Aarni Karjala",
+              "result": 0,
+              "table": 463
+            },
+            "9": {
+              "name": "Dre Alderette",
+              "result": 3,
+              "table": 1032
+            },
+            "10": {
+              "name": "Ben Smith",
+              "result": 3,
+              "table": 963
+            },
+            "11": {
+              "name": "Julius Kerkis",
+              "result": 0,
+              "table": 918
+            },
+            "12": {
+              "name": "Mitch Watson",
+              "result": 3,
+              "table": 967
+            },
+            "13": {
+              "name": "James Dougherty",
+              "result": 3,
+              "table": 924
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
