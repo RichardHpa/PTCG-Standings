@@ -15,10 +15,9 @@ const COUNTRY_SUFFIX = /\s\[\w+\]$/;
 const stripCountry = (name: string) => name.replace(COUNTRY_SUFFIX, '');
 
 /**
- * v3 decklists are "count SET number" strings with no card names, which the
- * decklist grid and archetype matching can't use yet. Until card names are
- * resolved (migration phase 3) they're kept in `decklistCodes` and `decklist`
- * is set to "", which the app already treats as "no decklist".
+ * v3 decklists are "count SET number" strings with no card names. They're kept
+ * in `decklistCodes`, and `decklist` stays "" until `resolveDecklists` (in
+ * api/cards.ts) looks the cards up. v2 decklists are already structured.
  */
 const normaliseDecklist = (
   decklist: PokedataStanding['decklist'],

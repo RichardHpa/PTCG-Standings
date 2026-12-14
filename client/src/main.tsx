@@ -232,6 +232,8 @@ const allowedPaths = [
   '/logo192.png',
   'src/images/',
   '/localData/',
+  // Static card lookup (api/cards.ts), served as-is in mock mode
+  '/cards/',
   '/node_modules/',
   'chrome-extension://',
 ];

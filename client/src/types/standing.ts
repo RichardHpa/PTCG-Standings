@@ -24,12 +24,19 @@ export interface PokemonCard {
   name: string;
   number: string;
   set: string;
+  /** TCGdex image base url, for v3 decklists (append /low.webp etc.) */
+  image?: string;
 }
 
 export interface DeckList {
   pokemon: PokemonCard[];
   trainer: PokemonCard[];
   energy: PokemonCard[];
+  /**
+   * v3 cards that couldn't be found, e.g. Japanese prints. Named by set and
+   * number, and ignored by archetype matching.
+   */
+  unknown?: PokemonCard[];
 }
 
 export interface Standing<D = DeckList | string> {
@@ -49,8 +56,8 @@ export interface Standing<D = DeckList | string> {
   // Custom fields
   archetype?: string;
   /**
-   * Raw v3 decklist, e.g. ["2 JTG 24", ...]. Kept until card names are
-   * resolved (migration phase 3); `decklist` is "" in the meantime.
+   * Raw v3 decklist, e.g. ["2 JTG 24", ...]. `getTournament` resolves it into
+   * `decklist` using the card lookup in api/cards.ts.
    */
   decklistCodes?: string[];
 }

@@ -12,7 +12,11 @@ import type { DecklistGridProps } from './types';
 import type { DeckList, PokemonCard } from 'types/standing';
 
 const getImageUrl = (card: PokemonCard) => {
-  console.log(card);
+  // v3 decklists come with a TCGdex image
+  if (card.image) {
+    return `${card.image}/low.webp`;
+  }
+
   let setCode = setMap[card.set] || card.set.toLowerCase();
   let number = card.number;
 
@@ -32,56 +36,53 @@ const getImageUrl = (card: PokemonCard) => {
   return `https://images.pokemontcg.io/${setCode}/${number}.png`;
 };
 
+const formatCards = (cards: PokemonCard[] = []) =>
+  cards.map(card => ({ ...card, image: getImageUrl(card) }));
+
+const countCards = (cards: PokemonCard[]) =>
+  cards.reduce((acc, card) => acc + card.count, 0);
+
+// Same layout as a Pokémon TCG Live export. Unknown cards are already named
+// "SET number", so they don't repeat it.
+const formatSection = (
+  title: string,
+  cards: PokemonCard[],
+  isUnknown = false,
+) => {
+  const lines = cards.map(card =>
+    isUnknown
+      ? `${card.count} ${card.name}\n`
+      : `${card.count} ${card.name} ${card.set} ${card.number}\n`,
+  );
+  return `${title}: ${countCards(cards)}\n${lines.join('')}`;
+};
+
 const useGetDecklist = (deckList: DeckList) => {
-  const pokemon = deckList.pokemon;
-  const formattedPokemon = pokemon.map(card => {
-    return { ...card, image: getImageUrl(card) };
-  });
-
-  const formattedTrainers = deckList.trainer.map(card => {
-    return { ...card, image: getImageUrl(card) };
-  });
-
-  const formattedEnergy = deckList.energy.map(card => {
-    return { ...card, image: getImageUrl(card) };
-  });
+  const formattedPokemon = formatCards(deckList.pokemon);
+  const formattedTrainers = formatCards(deckList.trainer);
+  const formattedEnergy = formatCards(deckList.energy);
+  const formattedUnknown = formatCards(deckList.unknown);
 
   const formattedCards = [
     ...formattedPokemon,
     ...formattedTrainers,
     ...formattedEnergy,
+    ...formattedUnknown,
   ];
 
   const listAsString = useMemo(() => {
-    let string = '';
-    const pokemonCount = formattedPokemon.reduce(
-      (acc, card) => acc + card.count,
-      0,
-    );
-    const trainerCount = formattedTrainers.reduce(
-      (acc, card) => acc + card.count,
-      0,
-    );
-    const energyCount = formattedEnergy.reduce(
-      (acc, card) => acc + card.count,
-      0,
-    );
-    string += `Pokémon: ${pokemonCount}\n`;
-    formattedPokemon.map(card => {
-      string += `${card.count} ${card.name} ${card.set} ${card.number}\n`;
-    });
+    const sections = [
+      formatSection('Pokémon', formattedPokemon),
+      formatSection('Trainers', formattedTrainers),
+      formatSection('Energy', formattedEnergy),
+    ];
 
-    string += `\nTrainers: ${trainerCount}\n`;
-    formattedTrainers.map(card => {
-      string += `${card.count} ${card.name} ${card.set} ${card.number}\n`;
-    });
+    if (formattedUnknown.length) {
+      sections.push(formatSection('Unknown', formattedUnknown, true));
+    }
 
-    string += `\nEnergy: ${energyCount}\n`;
-    formattedEnergy.map(card => {
-      string += `${card.count} ${card.name} ${card.set} ${card.number}\n`;
-    });
-    return string;
-  }, [formattedEnergy, formattedPokemon, formattedTrainers]);
+    return sections.join('\n');
+  }, [formattedEnergy, formattedPokemon, formattedTrainers, formattedUnknown]);
 
   return { list: deckList, formattedCards, listAsString };
 };
@@ -90,7 +91,6 @@ export const DecklistGrid: FC<DecklistGridProps> = ({ decklist }) => {
   const [copied, setCopied] = useState(false);
 
   const { formattedCards, listAsString } = useGetDecklist(decklist);
-  console.log(formattedCards);
   const handleOnCopy = useCallback(() => {
     setCopied(true);
     setTimeout(() => {

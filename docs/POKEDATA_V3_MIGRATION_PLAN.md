@@ -62,7 +62,7 @@ Risk: if v3 does start rate-limiting under live-event traffic, there is no serve
 **Phase 1: data layer (client)**: ✅ done. Implementation notes:
 - The normalisers in `client/src/api/normalisers/` accept both v3 and v2 shapes, so the Phase 2 snapshot can use them as well.
 - Opponent names are matched back to their full standings name (`"Zach Lesage"` → `"Zach Lesage [CA]"`). When two players share a name, the matcher uses the round and table number to pick the right one. Against the full Louisville payload, every non-BYE opponent matched.
-- Until Phase 3, v3 decklists are stored in `Standing.decklistCodes` and `decklist` is `""`. Decklist pages and archetypes are therefore hidden for v3 events until then.
+- The normaliser stores v3 decklists in `Standing.decklistCodes` and leaves `decklist` as `""`. Phase 3 resolves them into full decklists.
 - `topcut` needed no normalising, because the app's types never included it.
 - The stale-status overrides for v3 IDs `1000085` and `1000091` live in `tournamentsMap` (the existing `tournamentStatus` override), not in a separate constant.
 - The Rounds page and its v2 round fixtures were removed together with `getRound` and `useGetRound` (Q6). Git history has them.
@@ -91,7 +91,28 @@ Original steps:
 7. Add redirects for old `/tournaments/0000xxx` URLs if you choose that.
 8. Serve historical tournaments according to the choice in Q1.
 
-**Phase 3: decklists and archetypes (depends on Q3)**
+**Phase 3: decklists and archetypes**: ✅ done. Implementation notes:
+- **Source changed to TCGdex (Q3).** pokemontcg.io was missing cards that 2026 decklists use: it has no Mega Evolution promos (`MEP`) and stops at Scarlet & Violet promo 165. Its API also took 25 s and returned a 503 during testing. TCGdex has every set through Delta Reign, gives each set's official abbreviation (the code pokedata uses), and sends CORS `*`.
+- **Static lookup:** `scripts/build-card-index.js` writes one file per set code to `client/public/cards/<CODE>.json` (`{number: [name, category, image]}`, 75 codes, 948 KB raw), plus `index.json`.
+  - It covers Sun & Moon onwards, which includes every history decklist; older sets reuse codes like `MA`.
+  - TCGdex has no code for the Sword & Shield promos (`swshp`), so the script writes them as both `PR-SW` (numbers without `SWSH`) and `PR` (`SWSH250`), the two forms v2 decklists use.
+  - Numbers are compared without padding zeros: `082` = `82`, `SWSH001` = `SWSH1`, `GG05` = `GG5`.
+  - Gallery subsets (`CRZ:GG`, `ASR:TG`) are folded into their main code, since their numbers are already prefixed.
+  - When a code covers two sets (`30C`), the bigger set wins.
+  - **Re-run it after each set release.**
+- **Runtime:** `api/cards.ts` `resolveDecklists` runs in `getTournament` after normalising.
+  - It loads every set code the tournament uses once, in parallel.
+  - A code that isn't in the static index (e.g. a new release) is looked up on TCGdex directly.
+  - A set that fails to load is treated as empty, so the page still renders.
+- **Unknown cards:** cards that can't be found go in `DeckList.unknown`, named `"SET number"`. They show in the grid (as a card back) and in the copied list, and archetype matching ignores them. At Louisville this was 25 of 90,980 decklist lines, all Japanese prints (`SV8a`, `M2a`, …).
+- **Images:** all decklists use TCGdex images (`PokemonCard.image`) where TCGdex has one. Cards without one keep the old pokemontcg.io image URL.
+  - History decklists keep their v2 names and only get the image added. Only set codes in the static files are used for them, so finished events never call TCGdex.
+  - 98.8% of the 1.63 million history decklist cards get a TCGdex image. Each set and number was checked against the v2 card name; the only differences are suffixes like " - ACESPEC" and player typos.
+  - The rest fall back mainly because TCGdex has no images for some Crown Zenith cards, the Japanese prints, and `misc` energies.
+  - Neither TCGdex nor pokemontcg.io has images for the Mega Evolution promos (`MEP`) yet, so those show the card back.
+- **Archetypes:** all 69 card names in `archetypeDefinitions` match TCGdex names and categories, so no rule changes were needed. However, 61% of Louisville masters show as Unknown because the definitions don't cover the 2026 meta yet. Adding those definitions is content work, separate from this migration.
+
+Original step:
 9. Convert `"count SET number"` into card names and categories, then update `DecklistGrid`, `hasDecklist` and `matchArchetype`.
 
 **Phase 4: remove the server (depends on Q4)**
@@ -118,7 +139,7 @@ Original steps:
 |---|---|---|
 | Q1 | Historical tournaments (v2 `0000001`–`0000167`) | **One-off snapshot to static JSON** served with the app, while v2 is still up |
 | Q2 | IDs and URLs | **Switch to v3 IDs.** Re-key `tournamentsMap` and redirect old `/tournaments/0000xxx` URLs using a v2→v3 map built from `rk9link` |
-| Q3 | Decklist card names | **Look up via pokemontcg.io** (already used by the app). Needs a set-code map (e.g. `JTG`→`sv9`) and aggressive caching |
+| Q3 | Decklist card names | ~~Look up via pokemontcg.io~~ → **TCGdex, built into the app as static files, with a runtime TCGdex lookup for new sets** (changed in Phase 3: pokemontcg.io was missing 2026 promos and was unreliable) |
 | Q4 | Hosting | **Keep fly.io** with `server.js` reduced to static files plus SPA fallback. Remove the volume and schedulers |
 
 | Q5 | v3 rate limits | Nothing in writing. The v2 403s were most likely caused by the provider's entry-level OVH hosting plan, which the provider says is fixed for v3. **Go direct.** A thin caching proxy stays as the fallback if 403s come back |

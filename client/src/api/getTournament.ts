@@ -4,6 +4,7 @@ import { tournamentsMap } from 'constants/tournaments';
 import { POKEDATA_TOURNAMENT_URL } from 'constants/pokedata';
 import { normaliseTournamentResponse } from 'api/normalisers';
 import { getHistoryTournament, isHistoryTournament } from 'api/history';
+import { resolveDecklists } from 'api/cards';
 
 import type { TournamentApiResponse } from 'types/tournament';
 import type { PokedataTournamentResponse } from 'types/pokedata';
@@ -41,7 +42,7 @@ export const getTournament = async (
       ? await getHistoryTournament(tournamentId)
       : await getLiveTournament(tournamentId);
 
-    const data = normaliseTournamentResponse(raw);
+    const data = await resolveDecklists(normaliseTournamentResponse(raw));
     const localData = tournamentsMap[tournamentId] || {};
 
     return {
