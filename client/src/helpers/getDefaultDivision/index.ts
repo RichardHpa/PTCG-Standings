@@ -1,0 +1,1 @@
+export { getDefaultDivision } from './getDefaultDivision';

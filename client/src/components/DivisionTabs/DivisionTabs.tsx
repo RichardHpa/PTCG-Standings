@@ -1,19 +1,20 @@
 import { useMemo } from 'react';
 import clsx from 'clsx';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { divisionTabClasses } from './divisionTabClasses';
 
 import { formatDivisionName } from 'helpers/formatDivisionName';
 
+import { useSelectedDivision } from 'hooks/useSelectedDivision';
+
 import { orderedDivisions } from 'constants/divisions';
 
 import type { FC } from 'react';
 import type { DivisionTabsProps } from './types';
-import type { Division } from 'types/divisions';
 
 export const DivisionTabs: FC<DivisionTabsProps> = ({ divisions }) => {
-  const { division = 'masters' } = useParams() as { division: Division };
+  const division = useSelectedDivision();
 
   const validTabs = useMemo(() => {
     const divisionsArray = Object.keys(divisions) as Array<

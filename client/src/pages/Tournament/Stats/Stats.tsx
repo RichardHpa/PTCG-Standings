@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { githubIssues } from 'constants/github';
-import { useParams } from 'react-router-dom';
 
 import { breakCamelCase } from 'utils/breakCamelCase';
 
@@ -15,6 +14,7 @@ import { LoadingPokeball } from 'components/LoadingPokeball';
 import { DeckPercentageTable } from 'components/DeckPercentageTable';
 
 import { getArchetypeCounts } from 'hooks/getArchetypeCounts';
+import { useSelectedDivision } from 'hooks/useSelectedDivision';
 
 import { useTournamentContext } from 'providers/TournamentProvider';
 
@@ -66,7 +66,7 @@ const OfficialDeckAnalysis = ({
 
 export const Stats = () => {
   const { tournament, divisionObject } = useTournamentContext();
-  const { division = 'masters' } = useParams() as { division: Division };
+  const division = useSelectedDivision();
 
   const formattedData = useMemo(() => {
     const res = getArchetypeCounts({ standings: divisionObject[division] });
