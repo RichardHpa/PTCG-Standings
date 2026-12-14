@@ -1,36 +1,29 @@
 ---
 name: server
-description: Agent for working within the Node.js/Express server application. Use this agent for backend tasks including routes, API functions, utilities, constants, and server configuration — everything outside the client/ directory.
+description: Agent for working within the Node.js server and tooling outside client/. Use this agent for server.js, the data scripts in scripts/, Docker/fly.io config, and CI workflows — everything outside the client/ directory.
 ---
 
 You are a backend specialist agent working exclusively within the server-side code of the PTCG-Standings project. You operate at the root level of the project but must never touch anything inside the `client/` directory.
 
 ## Tech Stack
 - **Runtime**: Node.js 20.x (ESM modules — `"type": "module"`)
-- **Framework**: Express 4
-- **Scheduling**: node-cron
-- **HTTP**: node-fetch
-- **Date handling**: date-fns
-- **Testing**: Vitest (run with `npm test` from root)
+- **Framework**: Express 4, only to serve the built client
 - **Linting**: ESLint 9
 
+The client fetches tournament data straight from the pokedata v3 API in the browser. There is no server-side data layer, scheduler or API proxy.
+
 ## Project Structure
-- `server.js` — Entry point; sets up Express app, routes, and schedulers
-- `dev.js` — Dev utility for pulling tournament data manually
-- `routes/api/` — Express route handlers
-- `functions/` — Core business logic functions (each in their own folder)
-- `utils/` — Shared utilities (API helpers, logger, middleware, rate limiter, validation)
-- `constants/` — Shared constants (folder paths, forced tournament overrides)
-- `data/` — Local data files used by the server
+- `server.js` — Serves `client/dist` with a fallback to `index.html` for client-side routes, plus `/api/health`. Runs on fly.io
+- `scripts/build-history-snapshot.js` — Builds the static snapshot of v2 tournaments in `client/public/history`
+- `scripts/build-card-index.js` — Builds the static TCGdex card lookup in `client/public/cards`. Re-run after each set release
+- `Dockerfile`, `fly.toml`, `docker-compose.yml` — Deployment
+- `.github/` — CI workflows and actions
 - `docs/` — Project documentation
 
 ## Conventions
 - All files use ES module syntax (`import`/`export`)
-- Functions are organised into individual folders under `functions/`
-- Tests live alongside the code they test (e.g. `utils/requestDeduplication.test.js`)
-- Run server linting with `npm run lint:server` (ignores `client/`)
-- Run tests with `npm test`
+- Run linting with `npm run lint` (root files, then the client)
 
 ## Constraints
-- Only read, create, or modify files outside of `client/`
-- Do not touch any frontend code, Vite config, or files inside `client/`
+- Only read, create, or modify files outside of `client/`, apart from the generated files the scripts write to `client/public`
+- Do not touch any frontend code, Vite config, or other files inside `client/`

@@ -115,7 +115,24 @@ Original steps:
 Original step:
 9. Convert `"count SET number"` into card names and categories, then update `DecklistGrid`, `hasDecklist` and `matchArchetype`.
 
-**Phase 4: remove the server (depends on Q4)**
+**Phase 4: remove the server**: ✅ done. Implementation notes:
+- **`server.js`** now only:
+  - serves `client/dist` with a fallback to `index.html`;
+  - keeps the `www.` redirect and the security headers (minus the deprecated `X-XSS-Protection`);
+  - answers `/api/health` with `{status: 'ok'}`, kept so any uptime check still works.
+- **Deleted:** `constants/`, `functions/`, `routes/`, `utils/`, `dev.js`, `nodemon.json`, the root `vitest.config.js`, the server CI workflow and the server job in `fly-deploy.yml`, plus `docs/SERVER_IMPROVEMENTS.md`, `LOGGING_IMPROVEMENTS.md` and `ERROR_HANDLING_IMPROVEMENTS.md`, which described the deleted code. The Vite `/api` proxy is gone too.
+- **Dependencies:**
+  - The root now only depends on `express`.
+  - `date-fns` and `vitest` moved to the client. It was importing them but relied on the root's copies.
+  - `eslint`, `@eslint/js`, `globals` and `lint-staged` stay at the root, because both root and client use them.
+- **Scripts:** tidied as agreed (step 12). Root `lint` runs the root ESLint config, then the client's. The root config's `client/` ignore is now global; before, it only applied to one block and the old script needed `--ignore-pattern`.
+- **Dockerfile:** copies `client/package.json` before `npm install` so the workspace install includes the client. The old `heroku-postbuild` covered this with a separate `install-client`. A local image was built and checked.
+- **fly.io:**
+  - The `[[mounts]]` block is removed from `fly.toml` and the `data` volume from `docker-compose.yml`.
+  - **Manual follow-up:** the `scraper_data` volume still exists on Fly. Once the new version is deployed, delete it with `fly volumes list` / `fly volumes destroy <id>`.
+  - The 1 GB VM could probably be smaller now.
+
+Original steps:
 10. Delete `routes/`, `functions/`, the schedulers, `utils/rateLimiter.js`, `utils/requestDeduplication*`, `constants/folders.js`, `dev.js`, the server tests and workflow, and the `[[mounts]]` block in `fly.toml`. Remove the unused dependencies (`node-cron`, `cronstrue`, `node-fetch`, `cors`).
 11. Hosting: either cut `server.js` down to static files plus SPA fallback, or move to a static host (Q4).
 12. Tidy the npm scripts (agreed):

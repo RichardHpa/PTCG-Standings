@@ -5,8 +5,10 @@ ENV TZ=Pacific/Auckland
 
 WORKDIR /app
 
-# Copy only package files first to leverage Docker cache
+# Copy only package files first to leverage Docker cache. The client is an
+# npm workspace, so its package.json is needed for npm install to include it.
 COPY package*.json ./
+COPY client/package.json ./client/
 
 # Install dependencies (cacheable if package.json doesn't change)
 RUN npm install
@@ -15,7 +17,7 @@ RUN npm install
 COPY . .
 
 # Build the app (e.g., frontend static files, etc.)
-RUN npm run heroku-postbuild
+RUN npm run build
 
 # Stage 2: Production image
 FROM node:20-alpine
