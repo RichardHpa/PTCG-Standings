@@ -12,6 +12,7 @@ import worlds2024 from 'mocks/fixtures/specialTournaments/worlds2024.json';
 
 import { expansionsUrl } from 'api/getExpansions';
 import {
+  HISTORY_INDEX_URL,
   POKEDATA_TOURNAMENTS_URL,
   POKEDATA_TOURNAMENT_URL,
 } from 'constants/pokedata';
@@ -89,6 +90,12 @@ export const handlers = [
     };
 
     return HttpResponse.json(tournamentObject);
+  }),
+
+  // The fixtures use v2 ids that are also in the real history snapshot. An
+  // empty index keeps mock mode on the fixtures above.
+  http.get(HISTORY_INDEX_URL, () => {
+    return HttpResponse.json({ tcg: { type: 'tcg', data: [] } });
   }),
 
   http.get(expansionsUrl, () => {

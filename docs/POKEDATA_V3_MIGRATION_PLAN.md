@@ -79,7 +79,14 @@ Original steps:
 4. Delete `api/getRound.ts` and `queries/useGetRound`, or keep them disabled if you plan to bring Rounds back (Q6).
 5. Move the force-finish and force-running overrides from the server constants into the client (applied in `getTournaments` and `getTournament`), re-keyed to v3 IDs.
 
-**Phase 2: IDs and history (depends on Q1 and Q2)**
+**Phase 2: IDs and history**: ✅ done. Implementation notes:
+- **Snapshot:** 180 v2 events with no v3 match, stored as gzipped files plus `index.json` in `client/public/history/` (26.9 MB; 210 MB raw). Q9: committed to the repo, gzipped. `scripts/build-history-snapshot.js` builds it (taken 2026-12-14) and can reuse a download cache with `--cache <dir>`. Every snapshot event is set to `finished`; v2 still listed Lima, Buenos Aires and Bogotá 2024 as `not-started`.
+- **Loading:** `api/history.ts` fetches the index once per page load. `getTournament` reads from the snapshot when the ID is in the index and from v3 otherwise. `getTournaments` merges both lists and still shows one source if the other fails. History files are unzipped in the browser with `DecompressionStream`, but only if the bytes are still gzipped: Vite serves `.gz` with `Content-Encoding: gzip` and Express doesn't. Both paths were tested.
+- **IDs:** no re-keying was needed. All 147 v2 entries in `tournamentsMap` (`0000001`–`0000167`) are snapshot events, which keep their v2 IDs. So does Worlds 2024 (`0000128`).
+- **Redirects:** `constants/legacyTournamentIds.ts` maps the 36 renumbered events (v2 `0000168`–`0000216` → v3), matched on `rk9link`. `tournamentLoader` redirects `/tournaments/<old id>/...` to the v3 ID and keeps the rest of the path and the query string.
+- **Mock mode:** MSW returns an empty history index, so mock mode keeps using its fixtures. The fixtures use v2 IDs that are also in the snapshot.
+
+Original steps:
 6. Re-key `tournamentsMap`, Worlds pages and fixtures, or add a `v2Id → v3Id` map built from `rk9link`.
 7. Add redirects for old `/tournaments/0000xxx` URLs if you choose that.
 8. Serve historical tournaments according to the choice in Q1.
