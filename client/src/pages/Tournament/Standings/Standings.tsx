@@ -1,4 +1,4 @@
-import { useMemo, useCallback, useEffect } from 'react';
+import { useMemo, useCallback, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MagnifyingGlassIcon } from '@heroicons/react/16/solid';
 import Fuse from 'fuse.js';
@@ -46,7 +46,14 @@ export const Standings = () => {
   const responsive = useResponsive();
   const isMobile = responsive.md === false;
 
+  // Clear the search when switching division, but not when the page first
+  // loads, so a search survives going back from a player page and a
+  // ?search= link works
+  const previousDivision = useRef(division);
   useEffect(() => {
+    if (previousDivision.current === division) return;
+    previousDivision.current = division;
+
     setSearchParams(
       p => {
         p.delete('search');
@@ -69,10 +76,18 @@ export const Standings = () => {
   const handleSearch = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
       const query = e.target.value;
-      setSearchParams(p => {
-        p.set('search', query);
-        return p;
-      });
+      // replace, so typing doesn't add a history entry per keystroke
+      setSearchParams(
+        p => {
+          if (query) {
+            p.set('search', query);
+          } else {
+            p.delete('search');
+          }
+          return p;
+        },
+        { replace: true },
+      );
     },
     [setSearchParams],
   );
@@ -100,8 +115,9 @@ export const Standings = () => {
       new Fuse(filteredByDecklist, {
         shouldSort: true,
         threshold: 0.1,
-        location: 0,
-        distance: 100,
+        // Match anywhere in the name, so surnames are found after a long
+        // first name too (e.g. "Zervos" in "Christopher Zervos")
+        ignoreLocation: true,
         keys: ['name'],
         isCaseSensitive: false,
       }),
