@@ -1,5 +1,5 @@
 import { useMemo, useCallback, useEffect, useRef } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { MagnifyingGlassIcon } from '@heroicons/react/16/solid';
 import Fuse from 'fuse.js';
 
@@ -21,17 +21,17 @@ import { getCountryCode } from 'helpers/formatPlayerName';
 
 import { getArchetypeCounts } from 'hooks/getArchetypeCounts';
 import { useResponsive } from 'hooks/useResponsive';
+import { useSelectedDivision } from 'hooks/useSelectedDivision';
 
 import { useTournamentContext } from 'providers/TournamentProvider';
 import { useSettings, showTableCompactKey } from 'providers/SettingsProvider';
 
 import type { ChangeEvent } from 'react';
-import type { Division } from 'types/divisions';
 
 import type { StyledOptionProps } from 'components/Forms/Select/types';
 
 export const Standings = () => {
-  const { division = 'masters' } = useParams() as { division: Division };
+  const division = useSelectedDivision();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const { settings, saveSetting } = useSettings();

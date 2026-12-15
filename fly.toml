@@ -20,7 +20,3 @@ primary_region = 'syd'
   memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
-
-[[mounts]]
-  source = 'scraper_data'
-  destination = '/app/data'

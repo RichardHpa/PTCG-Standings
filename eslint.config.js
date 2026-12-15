@@ -3,9 +3,10 @@ import pluginJs from '@eslint/js';
 import nodePlugin from 'eslint-plugin-n';
 
 export default [
+  // The client has its own eslint config (client/eslint.config.js)
+  { ignores: ['client/'] },
   {
     languageOptions: { globals: globals.node },
-    ignores: ['client/'],
     plugins: { nodePlugin },
     rules: { 'no-process-env': 'off' },
   },

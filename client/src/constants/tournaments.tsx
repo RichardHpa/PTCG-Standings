@@ -15,6 +15,16 @@ interface LocalTournamentsMap {
 }
 
 export const tournamentsMap: LocalTournamentsMap = {
+  // pokedata v3 ids. These events are over, but the API still reports them as
+  // running.
+  '1000085': {
+    // 2026 San Juan Pokémon TCG Special Championships (7 March 2026)
+    tournamentStatus: 'finished',
+  },
+  '1000091': {
+    // 2027 Stuttgart Pokémon TCG Challenge #2 (28–29 Nov 2026)
+    tournamentStatus: 'finished',
+  },
   '0000152': {
     name: 'Vancouver Pokémon TCG Regional Championship 2025',
     logo: RegionalLogo2024,
